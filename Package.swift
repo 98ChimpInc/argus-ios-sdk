@@ -5,7 +5,9 @@ import PackageDescription
 let package = Package(
     name: "ArgusSDK",
     platforms: [
-        .iOS(.v15)
+        .iOS(.v15),
+        // Mac hosts resolve as platform "ios": the backend knows ios and android only.
+        .macOS(.v12)
     ],
     products: [
         .library(
