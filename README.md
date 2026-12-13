@@ -8,7 +8,7 @@ The `resolveFlags` HTTP endpoint and the poll timer are still present, but **dem
 
 ## Requirements
 
-- iOS 15.0+
+- iOS 15.0+ or macOS 12.0+ (a Mac app resolves flags as the `ios` platform)
 - Swift 5.9+
 - One Argus apiKey per environment, per Product (Argus dashboard → **Settings → API keys**)
 - The [Firebase iOS SDK](https://github.com/firebase/firebase-ios-sdk) (`FirebaseAuth` + `FirebaseFirestore`), pulled in transitively as a SwiftPM dependency — you do **not** set up your own Firebase project

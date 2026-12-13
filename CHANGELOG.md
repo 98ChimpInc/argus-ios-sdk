@@ -5,6 +5,12 @@ All notable changes to the Argus iOS SDK are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- macOS 12+ hosts can add the package. No source changes: a Mac app sends `platform=ios` and resolves flags as iOS, because the backend accepts `ios` and `android` only. (#20)
+
 ## [1.0.4] - 2026-09-26
 
 ### Fixed
