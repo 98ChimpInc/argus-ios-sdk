@@ -5,7 +5,7 @@ All notable changes to the Argus iOS SDK are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project adheres to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-13
 
 ### Added
 
@@ -49,6 +49,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 - **v1.0.0 can crash on launch** if the host app calls `FirebaseApp.configure()` after the SDK's self-configuration races on a background thread. Fixed in v1.0.1+. **Pin 1.0.1 or later.**
 
+[1.1.0]: https://github.com/98ChimpInc/argus-ios-sdk/compare/v1.0.4...v1.1.0
 [1.0.4]: https://github.com/98ChimpInc/argus-ios-sdk/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/98ChimpInc/argus-ios-sdk/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/98ChimpInc/argus-ios-sdk/compare/v1.0.1...v1.0.2
