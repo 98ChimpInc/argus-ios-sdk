@@ -1,0 +1,35 @@
+name: PR checks
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and test
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (macOS)
+        run: swift build
+
+      # An exit code alone is not enough: a run that matches no tests also exits 0.
+      - name: Test (macOS)
+        run: |
+          set -o pipefail
+          swift test 2>&1 | tee test.log
+          grep -E "Executed [1-9][0-9]* tests, with 0 failures" test.log
+
+      - name: Build (iOS Simulator)
+        run: |
+          set -o pipefail
+          xcodebuild -scheme ArgusSDK -destination 'generic/platform=iOS Simulator' build | tail -20
